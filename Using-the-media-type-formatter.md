@@ -1,5 +1,3 @@
-# Using the Media Type formatter
-
 To add serialization and deserialization to your Web Api project,
 add the following lines to your `Startup.cs`:
 

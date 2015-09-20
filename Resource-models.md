@@ -1,5 +1,3 @@
-# Defining resource models
-
 ## Attributes
 Saule uses resource models to serialize any object into a
 a set of predefined resources. To define such a model, create
