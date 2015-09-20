@@ -18,7 +18,7 @@ public static void Register(HttpConfiguration config)
     // ...
 }
 ```
-[[Learn to customize the media type formatter|Using the media type formatter]]
+> [[Learn to customize the media type formatter|Using the media type formatter]]
 
 Saule requires you to define models for the resources you want to return from
 your api.  This allows for you to customize the data your api returns without
@@ -46,7 +46,7 @@ public class CompanyResource : ApiResource
     }
 }
 ```
-[[Learn more about defining resource models|Resource models]]
+> [[Learn more about defining resource models|Resource models]]
 
 To tell Saule that a particular controller method returns a specific resource,
 add a `ReturnResourceAttribute`. If you put this attribute on the controller,
