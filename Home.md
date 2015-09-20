@@ -4,6 +4,11 @@ and code in Web Api.
 
 ## Getting started
 
+First install Saule using nuget:
+```
+Install-Package saule
+```
+
 To get started with Saule, add the following lines to your `Startup.cs`'s
 `Register` method:
 
