@@ -20,7 +20,7 @@ public static void Register(HttpConfiguration config)
     // ...
 }
 ```
-[[Learn to customize the media type formatter|JsonApiMediaTypeFormatter]]
+[[Learn to customize the media type formatter|Using the media type formatter]]
 
 Saule requires you to define models for the resources you want to return from
 your api.  This allows for you to customize the data your api returns without
