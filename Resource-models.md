@@ -61,7 +61,7 @@ public class CompanyResource
 {
     public CompanyResource()
     {
-        OfType("Coorporation")
+        OfType("Coorporation");
 
         Attribute("Name");
         Attribute("Location");
@@ -76,3 +76,36 @@ public class CompanyResource
   }
 }
 ```
+
+If you want to influence the self links that are generated for each
+resource, you can use the overload that lets you specify the path of
+the url for a resource:
+
+> **Note**: this feature was introduced in Saule 1.2
+
+```csharp
+public class CompanyResource
+{
+    public CompanyResource()
+    {
+        OfType("Coorporation", "/companies");
+
+        Attribute("Name");
+        Attribute("Location");
+    }
+}
+```
+```
+{
+  "data": {
+    "type": "coorporation",
+    "links": {
+      "self": "http://example.com/api/companies"
+    }
+    ...
+  }
+}
+```
+
+If you want to customize the generated links objects further, see 
+[[Generating links]].
