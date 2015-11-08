@@ -20,8 +20,8 @@ Link type|`DefaultUrlPathBuilder`|`CanonicalUrlPathBuilder`
 ---|---|---
 Collection of resources|`/people/`|`/people/`
 Individual resource|`/people/123/`|`/people/123/`
-Related resource|`/people/123/employer/`|`/people/123/employer`
-Related resource's self link|`/people/123/relationships/employer`|`/companies/456`
+Related resource|`/people/123/employer/`|`/companies/456/`
+Related resource's self link|`/people/123/relationships/employer/`|`/people/123/relationships/employer/`
 
 If you want to customize generated links beyond this, you can do so by extending
 one of the above implementations or by implementing the interface from scratch.
