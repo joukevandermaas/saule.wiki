@@ -9,7 +9,7 @@ First install Saule using nuget:
 Install-Package saule
 ```
 
-To get started with Saule, add the following lines to your `Startup.cs`'s
+To get started with Saule, add the following line to your `Startup.cs`'s
 `Register` method:
 
 ```csharp
@@ -17,13 +17,27 @@ public static void Register(HttpConfiguration config)
 {
     // ...
 
-    config.Formatters.Clear();
-    config.Formatters.Add(new JsonApiMediaTypeFormatter());
+    config.ConfigureJsonApi();
 
     // ...
 }
 ```
-> [[Learn to customize the media type formatter|Using the media type formatter]]
+> [[Learn to customize the serialization process|Customizing the serialization process]]
+
+---
+> **Note**: if you are using an older (< 1.4) version of Saule, add the following lines instead:
+>
+> ```csharp
+public static void Register(HttpConfiguration config)
+{
+    // ...
+
+>    config.Formatters.Clear();
+>    config.Formatters.Add(new JsonApiMediaTypeFormatter());
+
+>    // ...
+}
+> ```
 
 Saule requires you to define models for the resources you want to return from
 your api.  This allows for you to customize the data your api returns without
