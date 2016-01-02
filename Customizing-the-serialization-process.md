@@ -6,10 +6,22 @@ public static void Register(HttpConfiguration config)
 {
     // ...
 
-    config.Formatters.Clear();
-    config.Formatters.Add(new JsonApiMediaTypeFormatter());
+    config.ConfigureJsonApi();
 
     // ...
+}
+```
+
+> **Note**: if you are using an older (< 1.4) version of Saule, add the following lines instead:
+```csharp
+public static void Register(HttpConfiguration config)
+{
+    // ...
+
+>     config.Formatters.Clear();
+    config.Formatters.Add(new JsonApiMediaTypeFormatter());
+
+>     // ...
 }
 ```
 
@@ -18,14 +30,12 @@ and outgoing request.
 
 ## Using `JsonConverter`
 
-The media type formatter allows you to specify any number of `JsonConverters`.
+Saule allows you to specify any number of `JsonConverters`.
 To e.g. serialize enums as strings, use:
 ```csharp
-var converter = new StringEnumConverter();
-var formatter = new JsonApiMediaTypeFormatter(converter);
-
-config.Formatters.Clear();
-config.Formatters.Add(formatter);
+config.ConfigureJsonApi(new JsonApiConfiguration {
+    JsonConverters = { new StringEnumConverter() }
+});
 ```
 
 ## Creating an `ExceptionFilter`
