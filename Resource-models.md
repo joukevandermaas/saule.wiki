@@ -50,11 +50,11 @@ public class CompanyResource
 ```
 
 
-## Type name
+## Type name & custom Id properties
 
-When used in a `ReturnsResourceAttribute`, this will create
-Json Api with the type `company`. To customize this, use the
-`OfType` method in your constructor:
+When using the resource from within a `ReturnsResourceAttribute`, Saule will create
+Json Api with the type `company` (or whatever the name of your resource class is). 
+To customize this, use the `OfType` method in your constructor:
 
 ```csharp
 public class CompanyResource
@@ -76,6 +76,26 @@ public class CompanyResource
   }
 }
 ```
+
+You can also customize the property Saule uses to determine the id for
+a resource. By default, it will use a property named `Id`. To customize
+this behavior, use the `WithId` function in your constructor:
+
+> **Note:** this feature was introduced in Saule 1.4
+
+```csharp
+public class CompanyResource
+{
+    public CompanyResource()
+    {
+        WithId("CompanyId");
+
+        // ...
+    }
+}
+```
+
+## Customizing self links
 
 If you want to influence the self links that are generated for each
 resource, you can use the overload that lets you specify the path of
