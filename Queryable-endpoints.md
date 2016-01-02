@@ -168,3 +168,15 @@ public class NameSubstringQueryFilterExpression : DefaultQueryFilterExpression<s
     }
 }
 ```
+
+You can then use it as before:
+
+```csharp
+public static void Register(HttpConfiguration config)
+{
+    var jsonApiConfig = new JsonApiConfiguration();
+    jsonApiConfig.QueryFilterExpressions.Set(new NameSubstringQueryFilterExpression());
+
+    config.ConfigureJsonApi(jsonApiConfig);
+}
+```
