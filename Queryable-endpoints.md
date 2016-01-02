@@ -22,8 +22,8 @@ public IQueryable<Person> GetPeople()
 }
 ```
 
-> **Note**: As of version 1.3, Saule only supports the `sort` query parameter.
-> The same attribute will support filtering and other queries in the future.
+> **Note**: As of version 1.4, Saule only supports the `sort` and `filter` query parameters.
+> The same attribute may support other queries in the future.
 
 ```
 GET mywebsite.com/api/people?sort=last-name,-age
