@@ -2,16 +2,18 @@
 
 Saule lets you customize the links that are generated during serialization. It
 uses the `IUrlPathBuilder` interface to generate all urls. You can provide an 
-implementation of this interface to the constructor of `JsonApiMediaTypeFormatter`:
+implementation of this interface to the `ConfigureJsonApi` extension method on `HttpConfiguration:
 
 ```csharp
-var formatter = new JsonApiMediaTypeFormatter(new DefaultUrlPathBuilder());
+config.ConfigureJsonApi(new JsonApiConfiguration {
+    UrlPathBuilder = new DefaultUrlPathBuilder()
+});
 ```
 
 If you want to add a prefix to all urls, you can do so in the constructor:
 
 ```csharp
-var formatter = new JsonApiMediaTypeFormatter(new DefaultUrlPathBuilder("/api"));
+var prefixedUrls = new DefaultUrlPathBuilder("/api");
 ```
 
 Saule comes with two implementations of `IUrlPathBuilder`:
