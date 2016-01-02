@@ -98,3 +98,73 @@ GET mywebsite.com/api/people?sort=last-name,-age
   }
 }
 ```
+
+## Customizing filtering expressions
+
+> **Note**: you need at least Saule 1.4 for this to work.
+
+Sometimes you want to do something specific when a client specifies a filter query parameter.
+For example, you might want to do case insensitive filtering for strings, so `/people?filter[name]=smith`
+will not return an empty result set.
+
+To do this in Saule, you can set *query filter expressions* for specific types in your Json Api configuration:
+
+```csharp
+public static void Register(HttpConfiguration config)
+{
+    var jsonApiConfig = new JsonApiConfiguration();
+    jsonApiConfig.QueryFilterExpressions.Set(new CaseInsensitiveStringQueryFilterExpression());
+
+    config.ConfigureJsonApi(jsonApiConfig);
+}
+```
+
+If you want to do something more specific, you can also directly specify a lambda expression. For example,
+substring search can be implemented easily as follows:
+
+```csharp
+public static void Register(HttpConfiguration config)
+{
+    var jsonApiConfig = new JsonApiConfiguration();
+    jsonApiConfig.QueryFilterExpressions.Set<string>((property, filter) => property.Contains(filter));
+
+    config.ConfigureJsonApi(jsonApiConfig);
+}
+```
+
+If you set the query filter expression for a base class, it will also apply to all child classes. For example,
+to overwrite the filter expression for all types, simply set it for `System.Object`:
+
+```csharp
+public static void Register(HttpConfiguration config)
+{
+    var jsonApiConfig = new JsonApiConfiguration();
+    jsonApiConfig.QueryFilterExpressions.Set<object>((property, filter) => property != filter);
+
+    config.ConfigureJsonApi(jsonApiConfig);
+}
+```
+
+This will make filters black list-like, rather than the default white list.
+
+If you want even more control, you can implement the `IQueryFilterExpression` interface. In addition to all
+of the above, this also gives you access to the `PropertyInfo` of the property that is being filtered on. This
+way, you can even apply specific ways of filtering to specific filters.
+
+Say for example that you want to do substring search for properties called `Name`, and the default equality
+comparison otherwise:
+
+```csharp
+public class NameSubstringQueryFilterExpression : DefaultQueryFilterExpression<string>
+{
+    public override Expression<Func<string, string, bool>> GetForProperty(PropertyInfo property)
+    {
+        if (property.Name == "Name")
+        {
+            return (prop, filter) => prop.Contains(filter);
+        }
+
+        return base.GetForProperty(property);
+    }
+}
+```
