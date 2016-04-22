@@ -2,7 +2,7 @@
 
 Saule lets you customize the links that are generated during serialization. It
 uses the `IUrlPathBuilder` interface to generate all urls. You can provide an 
-implementation of this interface to the `ConfigureJsonApi` extension method on `HttpConfiguration:
+implementation of this interface to the `ConfigureJsonApi` extension method on `HttpConfiguration`:
 
 ```csharp
 config.ConfigureJsonApi(new JsonApiConfiguration {
